@@ -207,7 +207,7 @@ On the existing 48-question benchmark (38 structured SQL, four retrieval and six
 
 Forecasting is evaluated retrospectively using rolling one-hour-ahead predictions. Weather interpolation and feature availability require further checks before operational deployment. Policy estimates should not be interpreted as definitive causal effects. The streaming and Airflow experiments are historical replay and single-day demonstrations, rather than continuous production services. Future work includes larger distributed workloads, sustained streaming benchmarks, prediction-time data availability, trip-level congestion-policy exposure, broader assistant evaluation and production deployment.
 
-## 9. Contributions and AI Usage
+## 9. Contributions
 
 - **Qiangqiang Shang:** Parts 1–4, focusing on Spark data ingestion, validation, aggregation, documentation and system architecture.
 - **Yixi Li:** Parts 1–4, focusing on external-data integration, demand and policy analysis, forecasting, visualization and the SQL/RAG assistant.
