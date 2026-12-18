@@ -1,0 +1,61 @@
+<section id="system" class="part5">
+  <h2>System overview</h2>
+  <div id="p5-kpis" class="grid"></div>
+  <figure class="p5-wide"><img src="figures/system_architecture.png" alt="TLC trips, weather and policy documents feed the forecasts, dashboard and assistant"></figure>
+  <p class="p5-note">Forecast inputs come from completed trips. The replay uses historical pickups. The congestion-pricing analysis compares observed demand.</p>
+</section>
+<section id="p5-forecast" class="part5">
+  <h2>One-hour-ahead prediction</h2>
+  <p id="p5-forecast-copy"></p>
+  <div class="p5-table" id="p5-model-table"></div>
+  <div class="p5-figures">
+    <figure><img src="figures/training_loss.png" alt="Train and validation loss by epoch"><figcaption>Loss by epoch</figcaption></figure>
+    <figure><img src="figures/actual_predicted.png" alt="Hourly pickup counts and LSTM predictions for the last test week"><figcaption>Actual pickups and forecasts in the final test week</figcaption></figure>
+  </div>
+  <p class="p5-note" id="p5-lstm-timing"></p>
+</section>
+<section id="p5-gpu" class="part5">
+  <h2>Zone-hour counting on CPU and GPU</h2>
+  <p id="p5-gpu-copy"></p>
+  <div class="p5-table" id="p5-gpu-table"></div>
+  <figure><img src="figures/gpu_speedup.png" alt="Timing and speedup by raw trip count"><figcaption>Median of seven runs at each sample size</figcaption></figure>
+</section>
+<section id="p5-stream" class="part5">
+  <h2>Streaming demand monitor</h2>
+  <p id="p5-replay-copy"></p>
+  <div class="p5-controls">
+    <button type="button" id="p5-play">Play replay</button>
+    <label for="p5-batch">Replay batch</label>
+    <input type="range" id="p5-batch" min="1" value="1">
+    <output id="p5-batch-index" for="p5-batch"></output>
+    <button type="button" id="p5-live">Follow local Spark</button>
+  </div>
+  <p id="p5-stream-status" role="status"></p>
+  <div id="p5-stream-kpis" class="grid"></div>
+  <svg id="p5-ranking" viewBox="0 0 880 290" role="img" aria-label="Top taxi zones by pickup count in the replay window"></svg>
+</section>
+<section id="p5-airflow" class="part5">
+  <h2>Airflow pipeline</h2>
+  <p id="p5-airflow-copy"></p>
+  <figure class="p5-wide"><img src="figures/dag_graph.png" alt="Airflow DAG from ingestion through cleaning, aggregation, features, training and publishing"></figure>
+  <div class="p5-table" id="p5-airflow-table"></div>
+  <svg id="p5-airflow-hourly" viewBox="0 0 880 265" role="img" aria-label="Hourly pickups published by the Airflow DAG"></svg>
+</section>
+<section id="p5-assistant" class="part5">
+  <h2>SQL and policy assistant</h2>
+  <p>Pick a saved question below. Start the local server to ask your own.</p>
+  <form id="p5-assistant-form" class="p5-controls">
+    <label for="p5-question">Question</label>
+    <select id="p5-question"></select>
+    <button type="submit">Show answer</button>
+  </form>
+  <form id="p5-custom-form" class="p5-controls">
+    <label for="p5-custom">Ask another question</label>
+    <input id="p5-custom" type="text" maxlength="400" placeholder="Total pickups in 2025" required>
+    <button type="submit">Ask</button>
+  </form>
+  <div id="p5-answer" aria-live="polite"></div>
+  <p class="p5-note" id="p5-assistant-notes"></p>
+  <details><summary>Recorded Part 4 Qwen example</summary><p id="p5-qwen-example"></p></details>
+</section>
+
